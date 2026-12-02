@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvertiX – Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #000000;
+      --glass: rgba(255,255,255,0.04);
+      --glass-hover: rgba(255,255,255,0.055);
+      --border: rgba(255,255,255,0.1);
+      --border-strong: rgba(255,255,255,0.18);
+      --text: #ffffff;
+      --text2: rgba(255,255,255,0.62);
+      --text3: rgba(255,255,255,0.32);
+      --green: #4ade80;
+      --yellow: #facc15;
+      --red: #f87171;
+      --blue: #93c5fd;
+      --radius: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      font-family: 'Geist', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; opacity: .75; transition: opacity .15s; }
+    a:hover { opacity: 1; }
+
+    .wrapper { display: flex; min-height: 100vh; }
+
+    nav {
+      width: 256px; min-width: 256px;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid var(--border);
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 11px;
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo-icon {
+      width: 31px; height: 31px; background: #fff; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: #000; flex-shrink: 0;
+    }
+    .nav-logo-text { font-size: 15px; font-weight: 700; letter-spacing: -.3px; color: var(--text); }
+    .nav-logo-sub  { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+    .nav-section {
+      padding: 20px 20px 5px;
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.1px; color: var(--text3);
+    }
+
+    nav a {
+      display: block; padding: 6px 20px;
+      color: var(--text2); font-size: 13.5px;
+      border-left: 1.5px solid transparent;
+      text-decoration: none; opacity: 1;
+      transition: color .15s, background .15s, border-color .15s;
+    }
+    nav a:hover { color: var(--text); border-left-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+
+    main { flex: 1; padding: 60px 72px; max-width: 920px; min-width: 0; }
+
+    @media(max-width: 820px) {
+      nav { display: none; }
+      main { padding: 36px 20px; }
+    }
+
+    h1 { font-size: 2.4em; font-weight: 800; letter-spacing: -1.2px; margin-bottom: 14px; }
+    h2 { font-size: 1.35em; font-weight: 700; letter-spacing: -.4px;
+         margin: 56px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.05em; font-weight: 600; margin: 28px 0 10px; color: var(--text); }
+    h4 { font-size: .88em; font-weight: 600; margin: 20px 0 8px; color: var(--text3); text-transform: uppercase; letter-spacing: .8px; }
+    p  { margin-bottom: 14px; color: var(--text2); }
+    ul, ol { padding-left: 20px; margin-bottom: 14px; color: var(--text2); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); font-weight: 600; }
+
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--glass);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 48px 52px; margin-bottom: 56px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% -10%, rgba(255,255,255,0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.07); color: var(--text2);
+      border: 1px solid var(--border); border-radius: 99px;
+      padding: 3px 12px; font-size: 11.5px; font-weight: 500; letter-spacing: .3px; margin-bottom: 20px;
+    }
+    .hero-desc { font-size: 16px; color: var(--text2); margin-top: 10px; max-width: 540px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 500;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--text2);
+    }
+    .badge-green  { background: rgba(74,222,128,.08);  color: var(--green);  border-color: rgba(74,222,128,.2); }
+    .badge-blue   { background: rgba(147,197,253,.08); color: var(--blue);   border-color: rgba(147,197,253,.2); }
+    .badge-white  { background: rgba(255,255,255,0.1); color: var(--text);   border-color: rgba(255,255,255,0.22); }
+    .badge-purple { background: rgba(167,139,250,.08); color: #c4b5fd;       border-color: rgba(167,139,250,.2); }
+
+    pre {
+      position: relative;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px; overflow-x: auto; margin: 16px 0;
+    }
+    pre::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+    }
+    code { font-family: 'Geist Mono', 'Fira Code', monospace; font-size: 13px; color: var(--text); }
+    p code, li code {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px; padding: 1px 6px; font-size: 12.5px; color: var(--text);
+      font-family: 'Geist Mono', monospace;
+    }
+    .comment    { color: rgba(255,255,255,0.27); }
+    .key        { color: rgba(255,255,255,0.85); }
+    .string     { color: rgba(255,255,255,0.65); }
+    .bool-true  { color: var(--green); }
+    .bool-false { color: var(--red); }
+
+    .card {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px;
+      transition: border-color .2s, background .2s;
+    }
+    .card:hover { border-color: var(--border-strong); background: var(--glass-hover); }
+    .card h4 { margin-top: 0; color: var(--text); text-transform: none; letter-spacing: 0; font-size: .95em; }
+
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+    th {
+      background: rgba(255,255,255,0.04); color: var(--text3);
+      font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .8px;
+      padding: 10px 14px; text-align: left; border: 1px solid var(--border);
+    }
+    td { padding: 10px 14px; border: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+    td code { font-size: 12px; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .callout {
+      display: flex; gap: 12px; padding: 14px 18px; border-radius: var(--radius);
+      margin: 22px 0; font-size: 14px;
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border); border-left: 3px solid;
+    }
+    .callout-icon { font-size: 17px; line-height: 1.5; }
+    .callout-body { color: var(--text2); }
+    .callout-body strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 13.5px; }
+    .callout.tip    { border-left-color: var(--green); }
+    .callout.note   { border-left-color: var(--blue); }
+    .callout.warn   { border-left-color: var(--yellow); }
+    .callout.danger { border-left-color: var(--red); }
+
+    .steps { list-style: none; padding: 0; }
+    .steps li { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; position: relative; }
+    .steps li:not(:last-child)::after {
+      content: ''; position: absolute; left: 13px; top: 30px; bottom: -10px;
+      width: 1px; background: var(--border);
+    }
+    .step-num {
+      min-width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12.5px; color: var(--text); z-index: 1;
+    }
+    .step-body { flex: 1; color: var(--text2); padding-top: 3px; }
+    .step-body strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 14px; }
+
+    .lang-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }
+    .lang-card {
+      background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+      transition: border-color .2s, background .2s;
+    }
+    .lang-card:hover { border-color: var(--border-strong); background: var(--glass-hover); }
+    .lang-code {
+      min-width: 36px; height: 36px; border-radius: 6px;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 700;
+      color: var(--text2); letter-spacing: .5px; flex-shrink: 0;
+    }
+    .lang-info strong { display: block; font-size: 13.5px; color: var(--text); font-weight: 600; }
+    .lang-info span   { font-size: 11px; color: var(--text3); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+    .feature-card {
+      background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 22px; transition: border-color .2s, background .2s;
+    }
+    .feature-card:hover { border-color: var(--border-strong); background: var(--glass-hover); }
+    .feature-icon { font-size: 22px; margin-bottom: 12px; }
+    .feature-title { font-weight: 600; color: var(--text); margin-bottom: 6px; font-size: 14px; }
+    .feature-desc  { font-size: 12.5px; color: var(--text3); line-height: 1.6; }
+
+    .file-tree {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 26px; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 2;
+    }
+    .ft-dir  { color: var(--text); font-weight: 600; }
+    .ft-file { color: var(--text2); }
+    .ft-note { color: var(--text3); }
+
+    footer {
+      margin-top: 90px; padding: 32px 0;
+      border-top: 1px solid var(--border);
+      text-align: center; font-size: 13px; color: var(--text3);
+    }
+    footer strong { color: var(--text2); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ──────────────────────────────────────────────── -->
+<div class="wrapper">
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">✦</div>
+    <div>
+      <div class="nav-logo-text">ConvertiX</div>
+      <div class="nav-logo-sub">Documentation v1.0</div>
+    </div>
+  </div>
+
+  <div class="nav-section">Getting Started</div>
+  <a href="#introduction">Introduction</a>
+  <a href="#requirements">Requirements</a>
+  <a href="#installation">Installation</a>
+  <a href="#folder-structure">Folder Structure</a>
+
+  <div class="nav-section">Configuration</div>
+  <a href="#app-config">App Config</a>
+  <a href="#admob-config">AdMob (Ads)</a>
+  <a href="#iap-config">In-App Purchases</a>
+  <a href="#app-json">app.json</a>
+
+  <div class="nav-section">Features</div>
+  <a href="#unit-conversion">Unit Conversion</a>
+  <a href="#currency">Currency</a>
+  <a href="#i18n">Internationalization</a>
+  <a href="#theming">Theming</a>
+  <a href="#history-favorites">History & Favorites</a>
+
+  <div class="nav-section">Customization</div>
+  <a href="#add-language">Add a Language</a>
+  <a href="#add-units">Add Units / Categories</a>
+  <a href="#branding">Branding</a>
+
+  <div class="nav-section">Deployment</div>
+  <a href="#android-build">Android Build</a>
+  <a href="#ios-build">iOS Build</a>
+
+  <div class="nav-section">Support</div>
+  <a href="#faq">FAQ</a>
+  <a href="#changelog">Changelog</a>
+</nav>
+
+<!-- ─── MAIN CONTENT ─────────────────────────────────────────────── -->
+<main>
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <div class="hero-badge">React Native · Expo · TypeScript</div>
+    <h1>✦ ConvertiX</h1>
+    <p class="hero-desc">A premium, fully internationalized unit &amp; currency converter app built with Expo + React Native. Ready to publish on the App Store and Google Play.</p>
+    <div class="badges">
+      <span class="badge badge-green">8 Languages</span>
+      <span class="badge badge-blue">15+ Categories</span>
+      <span class="badge badge-purple">AdMob Ready</span>
+      <span class="badge badge-white">RevenueCat IAP</span>
+      <span class="badge badge-green">Dark / Light Mode</span>
+      <span class="badge badge-blue">Offline Capable</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="introduction">Introduction</h2>
+  <p><strong>ConvertiX</strong> is a beautifully designed, production-ready unit converter mobile application. It supports 15+ conversion categories, live currency exchange rates, a full history &amp; favorites system, and complete multi-language support across 8 languages.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">↔</div>
+      <div class="feature-title">Unit Conversion</div>
+      <div class="feature-desc">Length, Weight, Temperature, Area, Volume, Speed, Time, Data, Pressure, Energy, Angle, Frequency, Fuel &amp; Cooking</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">$</div>
+      <div class="feature-title">Live Currency</div>
+      <div class="feature-desc">170+ currencies with live exchange rates. Works offline with cached rates.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◎</div>
+      <div class="feature-title">8 Languages</div>
+      <div class="feature-desc">English, Spanish, Urdu, Sindhi, Hindi, Arabic, Chinese, Bengali – all fully translated.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◐</div>
+      <div class="feature-title">Dark / Light / System</div>
+      <div class="feature-desc">Full dark &amp; light theme support that follows the system setting automatically.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">★</div>
+      <div class="feature-title">Favorites &amp; History</div>
+      <div class="feature-desc">Pin conversion pairs as favorites. Full conversion history with date grouping.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">▶</div>
+      <div class="feature-title">AdMob Integration</div>
+      <div class="feature-desc">Banner &amp; interstitial ads pre-wired. Enable with a single config flag.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">★</div>
+      <div class="feature-title">Ad-Free Subscription</div>
+      <div class="feature-desc">RevenueCat-powered IAP. Monthly ($0.99) &amp; Yearly ($7.99) plans with a full paywall UI in all 8 languages.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="requirements">Requirements</h2>
+  <table>
+    <tr><th>Tool</th><th>Version</th><th>Notes</th></tr>
+    <tr><td>Node.js</td><td>≥ 18</td><td>LTS recommended</td></tr>
+    <tr><td>Expo CLI</td><td>≥ 6</td><td><code>npm i -g expo-cli</code></td></tr>
+    <tr><td>React Native</td><td>0.81.5</td><td>Bundled via Expo</td></tr>
+    <tr><td>Xcode</td><td>≥ 15</td><td>iOS builds only (macOS)</td></tr>
+    <tr><td>Android Studio</td><td>Flamingo+</td><td>Android builds</td></tr>
+    <tr><td>EAS CLI</td><td>Latest</td><td><code>npm i -g eas-cli</code> (for prod builds)</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+<h2 id="installation">Installation</h2>
+
+  <div class="callout note">
+    <div class="callout-icon">›</div>
+    <div class="callout-body">
+      <strong>ZIP structure</strong>
+      The downloaded ZIP contains two folders. The folder you need to work
+      with is <code>source</code> — this is the actual
+      React Native project. The <code>Documentation v1.0/</code> folder
+      contains this file.
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Extract the archive</strong>
+        Unzip the downloaded file. Open the <code>Source Files v1.0/</code>
+        folder — the <code>convertix/</code> folder inside it is your
+        project root. All terminal commands below must be run from inside
+        that folder.
+        <pre><code>cd "source"</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Install dependencies</strong>
+        <pre><code>npm install</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Start the development server</strong>
+        <pre><code>npx expo start</code></pre>
+        Then press <code>i</code> for iOS simulator or <code>a</code> for Android emulator.
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Configure the app</strong>
+        Edit <code>constants/config.ts</code> with your own values (see <a href="#app-config">App Config</a>).
+      </div>
+    </li>
+  </ol>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="folder-structure">Folder Structure</h2>
+  <div class="file-tree">
+    <span class="ft-dir">convertix/</span><br>
+    ├── <span class="ft-dir">app/</span>             <span class="ft-note">// Expo Router screens</span><br>
+    │   ├── <span class="ft-file">index.tsx</span>    <span class="ft-note">// Home (category list + recent)</span><br>
+    │   ├── <span class="ft-file">converter.tsx</span> <span class="ft-note">// Unit converter screen</span><br>
+    │   ├── <span class="ft-file">currency.tsx</span>  <span class="ft-note">// Live currency converter</span><br>
+    │   ├── <span class="ft-file">paywall.tsx</span>   <span class="ft-note">// ★ Ad-free subscription paywall</span><br>
+    │   ├── <span class="ft-file">favorites.tsx</span> <span class="ft-note">// Saved pairs</span><br>
+    │   ├── <span class="ft-file">history.tsx</span>   <span class="ft-note">// Conversion history</span><br>
+    │   └── <span class="ft-file">settings.tsx</span>  <span class="ft-note">// App settings</span><br>
+    ├── <span class="ft-dir">components/</span>      <span class="ft-note">// Reusable UI components</span><br>
+    ├── <span class="ft-dir">constants/</span><br>
+    │   ├── <span class="ft-file">config.ts</span>    <span class="ft-note">// ★ Main configuration (app, RevenueCat, languages)</span><br>
+    │   ├── <span class="ft-file">admob.ts</span>     <span class="ft-note">// AdMob ad unit IDs</span><br>
+    │   ├── <span class="ft-file">colors.ts</span>    <span class="ft-note">// Design tokens</span><br>
+    │   └── <span class="ft-file">theme.ts</span>     <span class="ft-note">// Theme definitions</span><br>
+    ├── <span class="ft-dir">context/</span><br>
+    │   ├── <span class="ft-file">ThemeContext.tsx</span>    <span class="ft-note">// Dark/light/system theme provider</span><br>
+    │   └── <span class="ft-file">PurchaseContext.tsx</span> <span class="ft-note">// ★ RevenueCat subscription provider</span><br>
+    ├── <span class="ft-dir">data/</span><br>
+    │   ├── <span class="ft-file">units.ts</span>     <span class="ft-note">// All unit categories + conversion rates</span><br>
+    │   └── <span class="ft-file">currencies.ts</span> <span class="ft-note">// Currency list &amp; metadata</span><br>
+    ├── <span class="ft-dir">hooks/</span>           <span class="ft-note">// Custom React hooks</span><br>
+    ├── <span class="ft-dir">i18n/</span><br>
+    │   └── <span class="ft-file">index.ts</span>     <span class="ft-note">// i18next initialization &amp; language registry</span><br>
+    ├── <span class="ft-dir">locales/</span>         <span class="ft-note">// Translation JSON files</span><br>
+    │   ├── <span class="ft-file">en.json</span>      <span class="ft-note">// English (base)</span><br>
+    │   ├── <span class="ft-file">es.json</span>      <span class="ft-note">// Español</span><br>
+    │   ├── <span class="ft-file">ur.json</span>      <span class="ft-note">// اردو (Urdu)</span><br>
+    │   ├── <span class="ft-file">sd.json</span>      <span class="ft-note">// سنڌي (Sindhi)</span><br>
+    │   ├── <span class="ft-file">hi.json</span>      <span class="ft-note">// हिन्दी (Hindi)</span><br>
+    │   ├── <span class="ft-file">ar.json</span>      <span class="ft-note">// العربية (Arabic)</span><br>
+    │   ├── <span class="ft-file">zh.json</span>      <span class="ft-note">// 中文 (Chinese)</span><br>
+    │   └── <span class="ft-file">bn.json</span>      <span class="ft-note">// বাংলা (Bengali)</span><br>
+    ├── <span class="ft-file">app.json</span>         <span class="ft-note">// Expo configuration</span><br>
+    └── <span class="ft-file">package.json</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="app-config">App Config (<code>constants/config.ts</code>)</h2>
+  <p>This is the <strong>central configuration file</strong>. Update it before publishing.</p>
+
+  <pre><code><span class="comment">// constants/config.ts</span>
+export const APP_CONFIG = {
+  <span class="comment">/** General App Information */</span>
+  <span class="key">appName</span>: <span class="string">"ConvertiX"</span>,
+  <span class="key">supportEmail</span>: <span class="string">"support@yourdomain.com"</span>,
+  <span class="key">websiteUrl</span>: <span class="string">"https://yourdomain.com"</span>,
+
+  <span class="comment">/** Default language (must match a key in locales/) */</span>
+  <span class="key">defaultLanguage</span>: <span class="string">"en"</span>,
+
+  <span class="comment">/** Default theme: 'light' | 'dark' | 'system' */</span>
+  <span class="key">defaultTheme</span>: <span class="string">"system"</span>,
+
+  <span class="comment">/** Set true to show AdMob ads */</span>
+  <span class="key">enableAds</span>: <span class="bool-true">true</span>,
+
+  <span class="comment">/** Unlock premium features for all users */</span>
+  <span class="key">enablePremiumFeatures</span>: <span class="bool-true">true</span>,
+};</code></pre>
+
+  <table>
+    <tr><th>Key</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    <tr><td><code>appName</code></td><td>string</td><td><code>"ConvertiX"</code></td><td>Display name used in the UI</td></tr>
+    <tr><td><code>supportEmail</code></td><td>string</td><td>—</td><td>Visible on the About Us page</td></tr>
+    <tr><td><code>websiteUrl</code></td><td>string</td><td>—</td><td>Linked in legal/about sections</td></tr>
+    <tr><td><code>defaultLanguage</code></td><td>string</td><td><code>"en"</code></td><td>Locale code; falls back to device locale if not set</td></tr>
+    <tr><td><code>defaultTheme</code></td><td>string</td><td><code>"system"</code></td><td><code>"light"</code> · <code>"dark"</code> · <code>"system"</code></td></tr>
+    <tr><td><code>enableAds</code></td><td>boolean</td><td><code>true</code></td><td>Toggle all AdMob ads on/off globally (banner + interstitial)</td></tr>
+    <tr><td><code>enablePremiumFeatures</code></td><td>boolean</td><td><code>true</code></td><td>Enable premium features for all users</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="admob-config">▶ AdMob Configuration (<code>constants/admob.ts</code>)</h2>
+
+  <div class="callout note">
+    <div class="callout-icon">›</div>
+    <div class="callout-body">
+      <strong>Development mode</strong>
+      Test ad IDs are used automatically in development so you don't need to replace them before testing.
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Create a Google AdMob account</strong>
+        Go to <a href="https://admob.google.com" target="_blank">admob.google.com</a> and create an app for both platforms.
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Replace the placeholder IDs in <code>constants/admob.ts</code></strong>
+        <pre><code>export const ADMOB_IDS = {
+  banner: {
+    android: <span class="string">"ca-app-pub-XXXXXXXX/YYYYYYYY"</span>,
+    ios:     <span class="string">"ca-app-pub-XXXXXXXX/ZZZZZZZZ"</span>,
+  },
+  interstitial: {
+    android: <span class="string">"ca-app-pub-XXXXXXXX/AAAAAAAA"</span>,
+    ios:     <span class="string">"ca-app-pub-XXXXXXXX/BBBBBBBB"</span>,
+  },
+};</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Update app.json plugin section</strong>
+        <pre><code>"plugins": [
+  [
+    "react-native-google-mobile-ads",
+    {
+      "androidAppId": "ca-app-pub-XXXXXXXX~YYYYYYYY",
+      "iosAppId":     "ca-app-pub-XXXXXXXX~ZZZZZZZZ"
+    }
+  ]
+]</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Enable ads in <code>constants/config.ts</code></strong>
+        <pre><code>enableAds: <span class="bool-true">true</span>,</code></pre>
+      </div>
+    </li>
+  </ol>
+
+  <p>The interstitial ad frequency is controlled by <code>INTERSTITIAL_FREQUENCY</code> in <code>admob.ts</code> (default: every 5 conversions).</p>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="iap-config">★ In-App Purchases (RevenueCat)</h2>
+
+  <p>ConvertiX uses <strong>RevenueCat</strong> (<code>react-native-purchases</code>) to manage an <em>Ad-Free</em> subscription. Subscribers see no banner or interstitial ads anywhere in the app. Two plans are offered:</p>
+
+  <table>
+    <tr><th>Plan</th><th>Subscription ID</th><th>Base Plan ID</th><th>Price</th><th>Notes</th></tr>
+    <tr><td><strong>Monthly</strong></td><td><code>convertix_adfree_monthly</code></td><td><code>adfree-monthly</code></td><td>$0.99 / month</td><td>Billed every month</td></tr>
+    <tr><td><strong>Yearly</strong></td><td><code>convertix_adfree_yearly</code></td><td><code>adfree-yearly</code></td><td>$7.99 / year</td><td>Pre-selected in UI — saves ~33%</td></tr>
+  </table>
+  <p><strong>Note (Android):</strong> Google Play uses a two-part identifier — a <em>Subscription ID</em> and a <em>Base Plan ID</em>. RevenueCat combines them as <code>subscriptionId:basePlanId</code> (e.g. <code>convertix_adfree_monthly:adfree-monthly</code>). On iOS, only the Product ID is used.</p>
+
+  <div class="callout note">
+    <div class="callout-icon">›</div>
+    <div class="callout-body">
+      <strong>RevenueCat is free to use</strong>
+      The SDK is free up to $2 500 monthly tracked revenue. Create a free account at <a href="https://app.revenuecat.com" target="_blank">app.revenuecat.com</a>.
+    </div>
+  </div>
+
+  <h3>How It Works</h3>
+  <p>The <code>PurchaseContext</code> (in <code>context/PurchaseContext.tsx</code>) initialises the SDK on app start, checks the current entitlement (<code>ad_free</code>), and exposes an <code>isSubscribed</code> boolean to the whole app. When <code>isSubscribed</code> is <code>true</code>:</p>
+  <ul>
+    <li>The <code>AdBanner</code> component renders nothing.</li>
+    <li>Interstitial ads in the currency converter are skipped.</li>
+    <li>The "Go Ad-Free" banner in Settings is hidden.</li>
+    <li>The paywall screen (<code>app/paywall.tsx</code>) shows a "You're Ad-Free!" confirmation instead of the purchase UI.</li>
+  </ul>
+
+  <h3>Setup Steps</h3>
+  <ol class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Create a RevenueCat account &amp; project</strong>
+        Go to <a href="https://app.revenuecat.com" target="_blank">app.revenuecat.com</a>, create a free account, then click <em>+ New Project</em> and name it (e.g. <em>ConvertiX</em>).
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Add your apps to the RevenueCat project</strong>
+        Inside the project, add both an <strong>Apple App Store</strong> app and a <strong>Google Play</strong> app. Use the same bundle / package identifier you set in <code>app.json</code>.
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Create the products in the stores</strong>
+        <h4>Google Play Console</h4>
+        <ol>
+          <li>Open your app → <em>Monetise → Subscriptions</em>.</li>
+          <li>Create two subscriptions with these Subscription IDs:<br>
+            <code>convertix_adfree_monthly</code><br>
+            <code>convertix_adfree_yearly</code></li>
+          <li>Inside each subscription, add a <strong>Base Plan</strong>. The Base Plan ID is a second identifier you choose — keep it short and descriptive:<br>
+            For <code>convertix_adfree_monthly</code> → Base Plan ID: <code>adfree-monthly</code> — billing period: Monthly — price: $0.99<br>
+            For <code>convertix_adfree_yearly</code> → Base Plan ID: <code>adfree-yearly</code> — billing period: Yearly — price: $7.99</li>
+          <li>Activate both base plans. RevenueCat will identify each product using the combined format <code>subscriptionId:basePlanId</code> (e.g. <code>convertix_adfree_monthly:adfree-monthly</code>).</li>
+        </ol>
+        <h4>App Store Connect</h4>
+        <ol>
+          <li>Open your app → <em>Subscriptions</em> → click <em>+</em> to create a <strong>Subscription Group</strong> (e.g. <em>Ad-Free</em>). Both products <strong>must</strong> be in the same group so Apple treats them as upgrades/downgrades of each other — otherwise a user could be charged for both simultaneously.</li>
+          <li>Inside the group, add two Auto-Renewable Subscriptions:<br>
+            Product ID: <code>convertix_adfree_monthly</code> — Duration: <em>1 Month</em> — Price: <em>$0.99</em><br>
+            Product ID: <code>convertix_adfree_yearly</code> — Duration: <em>1 Year</em> — Price: <em>$7.99</em><br>
+            (Apple no longer uses price tiers — just enter the price directly in App Store Connect.)</li>
+          <li>Submit both subscriptions for review, or use a Sandbox tester account created in App Store Connect for testing.</li>
+        </ol>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Import products into RevenueCat</strong>
+        In the RevenueCat dashboard, go to your app → <em>Products</em> → <em>+ New</em> and add the products. The identifier format differs by platform:
+        <ul>
+          <li><strong>Android</strong> (Google Play app entry) — use the combined <code>subscriptionId:basePlanId</code> format:<br>
+            <code>convertix_adfree_monthly:adfree-monthly</code><br>
+            <code>convertix_adfree_yearly:adfree-yearly</code></li>
+          <li><strong>iOS</strong> (App Store app entry) — use just the Product ID:<br>
+            <code>convertix_adfree_monthly</code><br>
+            <code>convertix_adfree_yearly</code></li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <strong>Create the Entitlement</strong>
+        Go to <em>Entitlements</em> → <em>+ New</em>. Set the identifier to exactly <code>ad_free</code> (this must match the value in <code>REVENUECAT_CONFIG.entitlementId</code>). Attach both products to this entitlement.
+      </div>
+    </li>
+    <li>
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <strong>Create an Offering with Packages</strong>
+        Go to <em>Offerings</em> → <em>+ New Offering</em>. Name it <code>default</code> (RevenueCat serves the <em>current</em> offering automatically). Inside the offering add two packages:
+        <ul>
+          <li><strong>Monthly</strong> package — type: Monthly — attach <code>convertix_adfree_monthly:adfree-monthly</code> (Android) / <code>convertix_adfree_monthly</code> (iOS)</li>
+          <li><strong>Annual</strong> package — type: Annual — attach <code>convertix_adfree_yearly:adfree-yearly</code> (Android) / <code>convertix_adfree_yearly</code> (iOS)</li>
+        </ul>
+        Set this offering as the <em>Current Offering</em>.
+      </div>
+    </li>
+    <li>
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <strong>Copy your API keys</strong>
+        In RevenueCat go to <em>Project Settings → API Keys</em>. Copy the <strong>Public (app-specific)</strong> key for each platform and paste them into <code>constants/config.ts</code>:
+        <pre><code>export const REVENUECAT_CONFIG = {
+  <span class="key">androidApiKey</span>: <span class="string">"goog_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"</span>,
+  <span class="key">iosApiKey</span>:     <span class="string">"appl_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"</span>,
+
+  <span class="key">entitlementId</span>:      <span class="string">"ad_free"</span>,
+
+  <span class="comment">// Android: subscriptionId:basePlanId — iOS: product ID only</span>
+  <span class="key">monthlyProductId</span>:   <span class="string">"convertix_adfree_monthly:adfree-monthly"</span>,
+  <span class="key">yearlyProductId</span>:    <span class="string">"convertix_adfree_yearly:adfree-yearly"</span>,
+
+  <span class="comment">/** Fallback prices shown before RevenueCat loads */</span>
+  <span class="key">monthlyFallbackPrice</span>: <span class="string">"$0.99"</span>,
+  <span class="key">yearlyFallbackPrice</span>:  <span class="string">"$7.99"</span>,
+  <span class="key">yearlySaving</span>:         <span class="string">"33%"</span>,
+};</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <strong>Build a native binary (required for IAP)</strong>
+        In-app purchases only work in a native build — they do <strong>not</strong> work in Expo Go. Build with EAS:
+        <pre><code>eas build --platform android --profile development
+eas build --platform ios     --profile development</code></pre>
+        Install the resulting <code>.apk</code> / <code>.ipa</code> on a test device. For iOS, use a Sandbox tester account created in App Store Connect.
+      </div>
+    </li>
+    <li>
+      <div class="step-num">9</div>
+      <div class="step-body">
+        <strong>Verify the paywall appears</strong>
+        Open Settings → tap the gold <em>Go Ad-Free</em> banner. The paywall screen should load, show both plans with prices fetched from RevenueCat, and allow a test purchase.
+      </div>
+    </li>
+  </ol>
+
+  <div class="callout warn">
+    <div class="callout-icon">!</div>
+    <div class="callout-body">
+      <strong>Don't commit real API keys to version control</strong>
+      Consider moving the keys to environment variables using <code>eas.json</code> secrets or a <code>.env</code> file if you intend to open-source the project.
+    </div>
+  </div>
+
+  <h3>Changing Plans or Prices</h3>
+  <p>All plan configuration lives in <code>constants/config.ts</code> under <code>REVENUECAT_CONFIG</code>. If you rename the product IDs in the stores, update <code>monthlyProductId</code> and <code>yearlyProductId</code> here. The actual prices charged to the user always come from the stores — the <code>monthlyFallbackPrice</code> / <code>yearlyFallbackPrice</code> values are only shown while RevenueCat is loading.</p>
+
+  <h3>Customising the Paywall UI</h3>
+  <p>The paywall screen is a standard Expo Router screen at <code>app/paywall.tsx</code>. It reads translations from the <code>paywall.*</code> namespace in every <code>locales/*.json</code> file, so all 8 languages are fully covered. To change the copy, edit the relevant keys in <code>locales/en.json</code> and the corresponding keys in the other locale files.</p>
+
+  <table>
+    <tr><th>i18n Key</th><th>Description</th></tr>
+    <tr><td><code>paywall.title</code></td><td>Main heading on the paywall</td></tr>
+    <tr><td><code>paywall.subtitle</code></td><td>Sub-heading description</td></tr>
+    <tr><td><code>paywall.feature1/2/3</code></td><td>Three bullet-point features</td></tr>
+    <tr><td><code>paywall.monthlyLabel</code> / <code>yearlyLabel</code></td><td>Plan card headings</td></tr>
+    <tr><td><code>paywall.yearlyDiscount</code></td><td>Discount badge text (e.g. "Save 33%")</td></tr>
+    <tr><td><code>paywall.bestValue</code></td><td>Badge above the yearly card</td></tr>
+    <tr><td><code>paywall.restore</code></td><td>Restore Purchases link text</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="app-json">app.json</h2>
+  <p>The Expo config file. Key fields you should update before publishing:</p>
+  <table>
+    <tr><th>Field</th><th>Where</th><th>Description</th></tr>
+    <tr><td><code>name</code></td><td>root</td><td>App name shown on device home screen</td></tr>
+    <tr><td><code>slug</code></td><td>root</td><td>URL-friendly identifier (lowercase, no spaces)</td></tr>
+    <tr><td><code>version</code></td><td>root</td><td>Semantic version e.g. <code>"1.0.0"</code></td></tr>
+    <tr><td><code>bundleIdentifier</code></td><td>ios</td><td>Reverse-domain iOS bundle ID e.g. <code>"com.yourcompany.convertix"</code></td></tr>
+    <tr><td><code>package</code></td><td>android</td><td>Android package name e.g. <code>"com.yourcompany.convertix"</code></td></tr>
+    <tr><td><code>icon</code></td><td>root</td><td>Path to 1024×1024 PNG app icon</td></tr>
+    <tr><td><code>splash image</code></td><td>plugins</td><td>Path to splash screen image</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="i18n">◎ Internationalization</h2>
+
+  <h3>Supported Languages</h3>
+  <div class="lang-grid">
+    <div class="lang-card"><div class="lang-code">EN</div><div class="lang-info"><strong>English</strong><span>en</span></div></div>
+    <div class="lang-card"><div class="lang-code">ES</div><div class="lang-info"><strong>Espa&ntilde;ol</strong><span>es</span></div></div>
+    <div class="lang-card"><div class="lang-code">UR</div><div class="lang-info"><strong>&#x627;&#x631;&#x62F;&#x648;</strong><span>ur &middot; Urdu</span></div></div>
+    <div class="lang-card"><div class="lang-code">SD</div><div class="lang-info"><strong>&#x633;&#x646;&#x68C;&#x64A;</strong><span>sd &middot; Sindhi</span></div></div>
+    <div class="lang-card"><div class="lang-code">HI</div><div class="lang-info"><strong>&#x939;&#x93F;&#x928;&#x94D;&#x926;&#x940;</strong><span>hi &middot; Hindi</span></div></div>
+    <div class="lang-card"><div class="lang-code">AR</div><div class="lang-info"><strong>&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</strong><span>ar &middot; Arabic</span></div></div>
+    <div class="lang-card"><div class="lang-code">ZH</div><div class="lang-info"><strong>&#x4E2D;&#x6587;</strong><span>zh &middot; Chinese</span></div></div>
+    <div class="lang-card"><div class="lang-code">BN</div><div class="lang-info"><strong>&#x9AC;&#x9BE;&#x982;&#x9B2;&#x9BE;</strong><span>bn &middot; Bengali</span></div></div>
+  </div>
+
+  <h3>Architecture</h3>
+  <p>Localization is powered by <strong>i18next</strong> + <strong>react-i18next</strong>. The library is initialized in <code>i18n/index.ts</code> and automatically picks the device locale on first launch. Users can manually change the language through the Settings screen (bottom sheet).</p>
+
+  <p>All translation keys live in <code>locales/&lt;code&gt;.json</code>. The JSON is structured into namespaced sections:</p>
+  <pre><code>{
+  <span class="key">"categories"</span>: { <span class="comment">// category names</span> },
+  <span class="key">"units"</span>:      { <span class="comment">// unit names keyed by unit ID</span> },
+  <span class="key">"currencies"</span>: { <span class="comment">// currency names keyed by ISO code</span> },
+  <span class="key">"common"</span>:     { <span class="comment">// shared UI strings</span> },
+  <span class="key">"settings"</span>:   { <span class="comment">// settings screen strings</span> },
+  <span class="key">"history"</span>:    { <span class="comment">// history screen strings</span> },
+  <span class="key">"favorites"</span>:  { <span class="comment">// favorites screen strings</span> },
+  <span class="key">"time"</span>:       { <span class="comment">// relative time strings</span> },
+  <span class="key">"converter"</span>:  { <span class="comment">// converter screen strings</span> },
+  <span class="key">"paywall"</span>:    { <span class="comment">// ★ ad-free subscription paywall strings</span> }
+}</code></pre>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="add-language">How to Add a New Language</h2>
+  <p>To add a new language to ConvertiX, follow these steps:</p>
+  <ol class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Create a locale file</strong>
+        Copy <code>locales/en.json</code> to <code>locales/&lt;code&gt;.json</code> (for example <code>fr.json</code>) and translate the values.
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Register it in <code>i18n/index.ts</code></strong>
+        <div class="callout-body">Import the new locale and add it to the <code>resources</code> object so i18next can load it. Example:
+          <pre><code>import fr from "../locales/fr.json";
+
+const resources = {
+  en: { translation: en },
+  // ... existing languages ...
+  fr: { translation: fr }, // ← add this
+};</code></pre>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Expose the language to the UI</strong>
+        <div class="callout-body">Update the exported <code>LANGUAGES</code> array in <code>constants/config.ts</code> to include the language so the onboarding and language picker show it. Example:
+          <pre><code>export const LANGUAGES = [
+  { code: 'en', name: 'English' },
+  // ...
+  { code: 'fr', name: 'Français' },
+];</code></pre>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Test</strong>
+        <div class="callout-body">Run the app, open the language picker or revisit onboarding, select the language, and verify translations appear. Restart the dev server if imports aren't picked up.</div>
+      </div>
+    </li>
+  </ol>
+
+  <h2 id="remove-language">How to Remove a Language</h2>
+  <p>If you must remove a language, perform the following steps to avoid runtime issues:</p>
+  <ol class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Remove UI references</strong>
+        <div class="callout-body">Remove the language entry from <code>constants/config.ts</code> and from any hard-coded lists. Ensure pickers and onboarding no longer reference the code.</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Unregister from i18n</strong>
+        <div class="callout-body">Remove the import and resource entry from <code>i18n/index.ts</code> so i18next no longer loads the locale.</div>
+      </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Optional: delete locale file</strong>
+        <div class="callout-body">If the locale file (e.g. <code>locales/fr.json</code>) is no longer needed, delete it. Keep a backup if you might re-enable the language later.</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <strong>Search & Test</strong>
+        <div class="callout-body">Search the codebase for the language code to ensure no references remain. Start the app and verify the removed language doesn't appear and no errors occur. If users may have chosen the removed language as a preference, ensure your settings logic falls back to <code>APP_CONFIG.defaultLanguage</code>.</div>
+      </div>
+    </li>
+  </ol>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="add-units">How to Add Units or Categories</h2>
+  <p>All conversion data lives in <code>data/units.ts</code>. Each category follows this schema:</p>
+  <pre><code>{
+  id: <span class="string">"length"</span>,           <span class="comment">// unique snake_case ID</span>
+  name: <span class="string">"Length"</span>,          <span class="comment">// English label (translated via i18n key categories.length)</span>
+  icon: <span class="string">"ruler"</span>,           <span class="comment">// Ionicons icon name</span>
+  units: [
+    {
+      id: <span class="string">"meter"</span>,          <span class="comment">// unique ID (used as i18n key units.meter)</span>
+      name: <span class="string">"Meter"</span>,        <span class="comment">// English name</span>
+      symbol: <span class="string">"m"</span>,
+      toBase: <span class="bool-true">1</span>,           <span class="comment">// conversion factor to the base unit</span>
+    },
+    <span class="comment">// ...</span>
+  ],
+}</code></pre>
+  <div class="callout tip">
+    <div class="callout-icon">›</div>
+    <div class="callout-body">
+      <strong>Don't forget translations!</strong>
+      After adding a new unit or category, add the corresponding keys to every <code>locales/*.json</code> file to keep all languages in sync.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="theming">Theming</h2>
+  <p>Design tokens are defined in <code>constants/colors.ts</code>. The app supports <strong>Light</strong>, <strong>Dark</strong>, and <strong>System</strong> (follows device setting) themes.</p>
+  <p>To change the accent color, update the <code>accent</code> token in both the <code>light</code> and <code>dark</code> objects inside <code>constants/colors.ts</code>.</p>
+  <p>The default theme can be changed via <code>APP_CONFIG.defaultTheme</code> in <code>constants/config.ts</code>.</p>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="branding">Branding</h2>
+  <table>
+    <tr><th>Asset</th><th>Path</th><th>Recommended Size</th></tr>
+    <tr><td>App Icon</td><td><code>assets/images/icon.png</code></td><td>1024 × 1024 px</td></tr>
+    <tr><td>Splash Screen</td><td><code>assets/images/splash-icon.png</code></td><td>200 px wide (contain mode)</td></tr>
+    <tr><td>Android Icon (fg)</td><td><code>assets/images/android-icon-foreground.png</code></td><td>1024 × 1024 px</td></tr>
+    <tr><td>Android Icon (bg)</td><td><code>assets/images/android-icon-background.png</code></td><td>1024 × 1024 px</td></tr>
+    <tr><td>Favicon (web)</td><td><code>assets/images/favicon.png</code></td><td>48 × 48 px</td></tr>
+  </table>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="android-build">Android Build</h2>
+  <ol class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Set bundle ID in app.json</strong>
+        <pre><code>"android": {
+  "package": "com.yourcompany.convertix"
+}</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Configure EAS and build</strong>
+        <pre><code>eas login
+eas build:configure
+eas build --platform android --profile production</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Submit to Google Play</strong>
+        <pre><code>eas submit --platform android</code></pre>
+      </div>
+    </li>
+  </ol>
+
+  <div class="callout warn">
+    <div class="callout-icon">!</div>
+    <div class="callout-body">
+      <strong>Increment version codes</strong>
+      Bump <code>version</code> in <code>app.json</code> for every submission to the store.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="ios-build">iOS Build</h2>
+  <ol class="steps">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Set bundle identifier in app.json</strong>
+        <pre><code>"ios": {
+  "bundleIdentifier": "com.yourcompany.convertix",
+  "supportsTablet": true
+}</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Build via EAS</strong>
+        <pre><code>eas build --platform ios --profile production</code></pre>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Submit to App Store</strong>
+        <pre><code>eas submit --platform ios</code></pre>
+      </div>
+    </li>
+  </ol>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="faq">FAQ</h2>
+
+  <div class="card">
+    <h4>How do I change the default language?</h4>
+    <p>Update <code>APP_CONFIG.defaultLanguage</code> in <code>constants/config.ts</code> to any supported locale code (e.g. <code>"hi"</code> for Hindi). The app auto-detects the device locale on first install, but this sets the fallback.</p>
+  </div>
+
+  <div class="card">
+    <h4>How do I enable / disable ads?</h4>
+    <p>Set <code>enableAds: true</code> in <code>constants/config.ts</code> and replace ad unit IDs in <code>constants/admob.ts</code> with your real IDs from AdMob.</p>
+  </div>
+
+  <div class="card">
+    <h4>Currency rates aren't updating — why?</h4>
+    <p>ConvertiX fetches live rates from a free exchange-rate API. In offline mode, cached rates are used automatically. If rates haven't updated, check your internet connection or the API endpoint in <code>hooks/useCurrency.ts</code>.</p>
+  </div>
+
+  <div class="card">
+    <h4>How do I add support for RTL languages?</h4>
+    <p>Arabic and Urdu (already included) are RTL. React Native handles RTL layouts automatically when the device locale is set to an RTL language. The app does not require any additional RTL configuration.</p>
+  </div>
+
+  <div class="card">
+    <h4>Where is user data stored?</h4>
+    <p>Favorites and history are stored locally on-device using <strong>react-native-mmkv</strong> (fast key-value storage). No data is sent to a server. Data is cleared when the user taps "Wipe All Data" in Settings.</p>
+  </div>
+
+  <div class="card">
+    <h4>Do I have to use RevenueCat / can I remove it?</h4>
+    <p>RevenueCat is optional. If you don't want in-app purchases, simply remove the <code>&lt;PurchaseProvider&gt;</code> wrapper from <code>app/_layout.tsx</code>, delete <code>context/PurchaseContext.tsx</code> and <code>app/paywall.tsx</code>, and remove the "Go Premium" card from <code>app/settings.tsx</code>. Everything else works independently.</p>
+  </div>
+
+  <div class="card">
+    <h4>The paywall shows fallback prices instead of real prices — why?</h4>
+    <p>RevenueCat and the store take a moment to load. The hardcoded fallback prices (<code>REVENUECAT_CONFIG.monthlyFallbackPrice</code> / <code>yearlyFallbackPrice</code>) are shown during that window. Once the offering loads the real localised price string from the store is displayed instead.</p>
+  </div>
+
+  <div class="card">
+    <h4>In-app purchases don't work in development — why?</h4>
+    <p>StoreKit (iOS) and Google Play Billing (Android) are native APIs that don't work inside Expo Go. You must build a native binary with <code>eas build</code> and install it on a physical device or emulator. On iOS use a <strong>Sandbox tester</strong> account; on Android use a <strong>Google Play internal test track</strong> with a licence tester added in the Play Console.</p>
+  </div>
+
+  <div class="card">
+    <h4>How does "Restore Purchases" work?</h4>
+    <p>Tapping <em>Restore Purchases</em> on the paywall calls <code>Purchases.restorePurchases()</code> from the RevenueCat SDK. It re-fetches the customer's active entitlements from the store. If a valid <code>ad_free</code> entitlement is found, the app immediately switches to ad-free mode — no re-purchase needed.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <h2 id="changelog">Changelog</h2>
+  <table>
+    <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+    <tr>
+      <td><strong>1.1.0</strong></td>
+      <td>2026-03-22</td>
+      <td>
+        RevenueCat in-app purchases — Ad-Free subscription (Monthly $0.99 · Yearly $7.99) ·
+        Fully translated paywall in all 8 languages · Ad suppression for subscribers ·
+        Fix: converter/currency screens no longer save history on open without user input
+      </td>
+    </tr>
+    <tr>
+      <td><strong>1.0.0</strong></td>
+      <td>2026-03-22</td>
+      <td>
+        Initial release · 15 categories · 170+ currencies · 8 languages (EN, ES, UR, SD, HI, AR, ZH, BN) ·
+        Dark/Light/System theme · Favorites &amp; History · AdMob integration
+      </td>
+    </tr>
+  </table>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>ConvertiX Documentation &nbsp;·&nbsp; Built with Expo + React Native</p>
+    <p style="margin-top:6px">For support, contact <strong>support@yourdomain.com</strong></p>
+  </footer>
+
+</main>
+</div>
+
+</body>
+</html>
